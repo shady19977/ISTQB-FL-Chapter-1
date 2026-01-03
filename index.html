@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTQB CTFL v4.0 - Chapter 1: Fundamentals of Testing</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(#FFFFFF);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem;
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        h4 {
+            color: var(--secondary-color);
+            margin: 1rem 0 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .chapter-info {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .learning-objectives {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .key-point {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .definition {
+            background-color: #e8f6f3;
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .principle {
+            background-color: #fdedec;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .diagram-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .questions-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .options {
+            margin: 0.5rem 0;
+        }
+        
+        .answer {
+            background-color: #e8f6f3;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .references {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .references h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .references ul {
+            list-style-type: none;
+        }
+        
+        .references li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .references a {
+            color: var(--light-color);
+            text-decoration: none;
+        }
+        
+        .references a:hover {
+            text-decoration: underline;
+        }
+        
+        .k-level {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .k1 {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .k2 {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .k3 {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .keyword {
+            background-color: #e9ecef;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .process-step {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            margin: 0.5rem;
+            min-width: 150px;
+        }
+        
+        .process-arrow {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin: 0 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .process-flow {
+                flex-direction: column;
+            }
+            
+            .process-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>ISTQB Certified Tester Foundation Level v4.0</h1>
+            <h2>Chapter 1: Fundamentals of Testing</h2>
+            <p>Training Time: 180 minutes</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="chapter-info">
+            <h3>Chapter Overview</h3>
+            <p>This chapter introduces the fundamental concepts, principles, and activities of software testing. It explains why testing is necessary, differentiates testing from debugging, describes test objectives, and covers the essential skills required for testers.</p>
+            
+            <div class="learning-objectives">
+                <h4>Learning Objectives</h4>
+                <ul>
+                    <li><span class="k-level k1">K1</span> Identify typical test objectives</li>
+                    <li><span class="k-level k2">K2</span> Differentiate testing from debugging</li>
+                    <li><span class="k-level k2">K2</span> Exemplify why testing is necessary</li>
+                    <li><span class="k-level k1">K1</span> Recall the relation between testing and quality assurance</li>
+                    <li><span class="k-level k2">K2</span> Distinguish between root cause, error, defect, and failure</li>
+                    <li><span class="k-level k2">K2</span> Explain the seven testing principles</li>
+                    <li><span class="k-level k2">K2</span> Explain the different test activities and related tasks</li>
+                    <li><span class="k-level k2">K2</span> Explain the impact of context on the test process</li>
+                    <li><span class="k-level k2">K2</span> Differentiate the testware that supports the test activities</li>
+                    <li><span class="k-level k2">K2</span> Explain the value of maintaining traceability</li>
+                    <li><span class="k-level k2">K2</span> Compare the different roles in testing</li>
+                    <li><span class="k-level k2">K2</span> Give examples of the generic skills required for testing</li>
+                    <li><span class="k-level k1">K1</span> Recall the advantages of the whole team approach</li>
+                    <li><span class="k-level k2">K2</span> Distinguish the benefits and drawbacks of independence of testing</li>
+                </ul>
+            </div>
+            
+            <h4>Keywords</h4>
+            <p>
+                <span class="keyword">coverage</span>
+                <span class="keyword">debugging</span>
+                <span class="keyword">defect</span>
+                <span class="keyword">error</span>
+                <span class="keyword">failure</span>
+                <span class="keyword">quality</span>
+                <span class="keyword">quality assurance</span>
+                <span class="keyword">root cause</span>
+                <span class="keyword">test analysis</span>
+                <span class="keyword">test basis</span>
+                <span class="keyword">test case</span>
+                <span class="keyword">test completion</span>
+                <span class="keyword">test condition</span>
+                <span class="keyword">test control</span>
+                <span class="keyword">test data</span>
+                <span class="keyword">test design</span>
+                <span class="keyword">test execution</span>
+                <span class="keyword">test implementation</span>
+                <span class="keyword">test monitoring</span>
+                <span class="keyword">test object</span>
+                <span class="keyword">test objective</span>
+                <span class="keyword">test planning</span>
+                <span class="keyword">test procedure</span>
+                <span class="keyword">test process</span>
+                <span class="keyword">test result</span>
+                <span class="keyword">testing</span>
+                <span class="keyword">testware</span>
+                <span class="keyword">traceability</span>
+                <span class="keyword">validation</span>
+                <span class="keyword">verification</span>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>1.1 What is Testing?</h2>
+            
+            <div class="definition">
+                <h4>Testing Definition</h4>
+                <p><strong>Software testing</strong> is a set of activities to discover defects and evaluate the quality of software work products. These work products, when being tested, are known as <span class="keyword">test objects</span>.</p>
+            </div>
+            
+            <p>Testing involves both <span class="keyword">verification</span> (checking whether the system meets specified requirements) and <span class="keyword">validation</span> (checking whether the system meets users' and other stakeholders' needs in its operational environment).</p>
+            
+            <h3>1.1.1 Test Objectives</h3>
+            
+            <p>Typical test objectives include:</p>
+            <ul>
+                <li>Evaluating work products such as requirements, user stories, designs, and code</li>
+                <li>Causing failures and finding defects</li>
+                <li>Ensuring required coverage of a test object</li>
+                <li>Reducing the risk level of inadequate software quality</li>
+                <li>Verifying whether specified requirements have been fulfilled</li>
+                <li>Verifying that a test object complies with contractual, legal, and regulatory requirements</li>
+                <li>Providing information to stakeholders to allow them to make informed decisions</li>
+                <li>Building confidence in the quality of the test object</li>
+                <li>Validating whether the test object is complete and works as expected by the stakeholders</li>
+            </ul>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Test objectives can vary depending on the context, including the work product being tested, the test level, risks, the software development lifecycle (SDLC) being followed, and business context factors.</p>
+            </div>
+            
+            <h3>1.1.2 Testing and Debugging</h3>
+            
+            <div class="definition">
+                <h4>Testing vs. Debugging</h4>
+                <p><strong>Testing</strong> can trigger failures that are caused by defects in the software (dynamic testing) or can directly find defects in the test object (static testing).</p>
+                <p><strong>Debugging</strong> is concerned with finding causes of failures (defects), analyzing these causes, and eliminating them.</p>
+            </div>
+            
+            <div class="diagram-container">
+                <h4>Testing and Debugging Process</h4>
+                <div class="process-flow">
+                    <div class="process-step">Test Execution<br>(Dynamic Testing)</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Failure Occurs</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Debugging<br>(Find & Fix Defect)</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Confirmation Testing</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Regression Testing</div>
+                </div>
+            </div>
+            
+            <p>The typical debugging process involves:</p>
+            <ol>
+                <li>Reproduction of a failure</li>
+                <li>Diagnosis (finding the defect)</li>
+                <li>Fixing the defect</li>
+            </ol>
+            
+            <p>When static testing identifies a defect, debugging is concerned with removing it without the need for reproduction or diagnosis.</p>
+        </div>
+
+        <div class="section">
+            <h2>1.2 Why is Testing Necessary?</h2>
+            
+            <h3>1.2.1 Testing's Contributions to Success</h3>
+            
+            <p>Testing provides several important contributions to project success:</p>
+            <ul>
+                <li><strong>Cost-effective defect detection:</strong> Testing provides a cost-effective means of detecting defects, which can then be removed through debugging</li>
+                <li><strong>Quality evaluation:</strong> Testing provides a means of directly evaluating the quality of a test object at various phases in the SDLC</li>
+                <li><strong>User representation:</strong> Testing provides users with indirect representation on the development project</li>
+                <li><strong>Compliance:</strong> Testing may be required to meet contractual or legal requirements, or to comply with regulatory standards</li>
+            </ul>
+            
+            <h3>1.2.2 Testing and Quality Assurance (QA)</h3>
+            
+            <div class="definition">
+                <h4>Testing vs. Quality Assurance</h4>
+                <p><strong>Testing</strong> is a product-oriented, corrective approach that focuses on those activities supporting the achievement of appropriate levels of quality.</p>
+                <p><strong>Quality Assurance (QA)</strong> is a process-oriented, preventive approach that focuses on the implementation and improvement of processes.</p>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Testing</th>
+                        <th>Quality Assurance (QA)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Focus</td>
+                        <td>Product</td>
+                        <td>Process</td>
+                    </tr>
+                    <tr>
+                        <td>Approach</td>
+                        <td>Corrective</td>
+                        <td>Preventive</td>
+                    </tr>
+                    <tr>
+                        <td>Main Activity</td>
+                        <td>Finding defects</td>
+                        <td>Improving processes</td>
+                    </tr>
+                    <tr>
+                        <td>Responsibility</td>
+                        <td>Primarily testers</td>
+                        <td>Everyone on the project</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.2.3 Errors, Defects, Failures, and Root Causes</h3>
+            
+            <div class="diagram-container">
+                <h4>Error-Defect-Failure Chain</h4>
+                <div class="process-flow">
+                    <div class="process-step">Human Error<br>(Mistake)</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Defect<br>(Fault/Bug)</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Failure<br>(When executed)</div>
+                </div>
+            </div>
+            
+            <div class="definition">
+                <h4>Key Definitions</h4>
+                <p><strong>Error:</strong> A human action that produces an incorrect result (also called a mistake)</p>
+                <p><strong>Defect:</strong> A flaw in a component or system that can cause the component or system to fail to perform its required function (also called fault or bug)</p>
+                <p><strong>Failure:</strong> An event in which a component or system does not perform a required function within specified limits</p>
+                <p><strong>Root Cause:</strong> A fundamental reason for the occurrence of a problem</p>
+            </div>
+            
+            <p>Humans make errors for various reasons, such as time pressure, complexity of work products, processes, infrastructure or interactions, or simply because they are tired or lack adequate training.</p>
+            
+            <p>Not all defects result in failures. Some defects will always result in a failure if executed, while others will only result in a failure in specific circumstances, and some may never result in a failure.</p>
+        </div>
+
+        <div class="section">
+            <h2>1.3 Testing Principles</h2>
+            
+            <p>The syllabus describes seven fundamental testing principles:</p>
+            
+            <div class="principle">
+                <h4>1. Testing shows the presence, not the absence of defects</h4>
+                <p>Testing can show that defects are present in the test object, but cannot prove that there are no defects. Testing reduces the probability of defects remaining undiscovered, but even if no defects are found, testing cannot prove test object correctness.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>2. Exhaustive testing is impossible</h4>
+                <p>Testing everything is not feasible except in trivial cases. Rather than attempting to test exhaustively, test techniques, test case prioritization, and risk-based testing should be used to focus test efforts.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>3. Early testing saves time and money</h4>
+                <p>Defects that are removed early in the process will not cause subsequent defects in derived work products. The cost of quality will be reduced since fewer failures will occur later in the SDLC.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>4. Defects cluster together</h4>
+                <p>A small number of system components usually contain most of the defects discovered or are responsible for most of the operational failures. This phenomenon is an illustration of the Pareto principle.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>5. Tests wear out</h4>
+                <p>If the same tests are repeated many times, they become increasingly ineffective in detecting new defects. To overcome this effect, existing tests and test data may need to be modified, and new tests may need to be written.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>6. Testing is context dependent</h4>
+                <p>There is no single universally applicable approach to testing. Testing is done differently in different contexts.</p>
+            </div>
+            
+            <div class="principle">
+                <h4>7. Absence-of-defects fallacy</h4>
+                <p>It is a fallacy to expect that software verification will ensure the success of a system. Thoroughly testing all the specified requirements and fixing all the defects found could still produce a system that does not fulfill the users' needs and expectations.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>1.4 Test Activities, Testware and Test Roles</h2>
+            
+            <h3>1.4.1 Test Activities and Tasks</h3>
+            
+            <p>A test process usually consists of the following main groups of activities:</p>
+            
+            <div class="diagram-container">
+                <h4>Test Process Activities</h4>
+                <div class="process-flow">
+                    <div class="process-step">Test Planning</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Monitoring & Control</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Analysis</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Design</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Implementation</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Execution</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Test Completion</div>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Activity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Test Planning</td>
+                        <td>Defining test objectives and selecting an approach to achieve them within constraints</td>
+                    </tr>
+                    <tr>
+                        <td>Test Monitoring and Control</td>
+                        <td>Ongoing checking of test activities and taking actions to meet test objectives</td>
+                    </tr>
+                    <tr>
+                        <td>Test Analysis</td>
+                        <td>Analyzing the test basis to identify testable features and define test conditions</td>
+                    </tr>
+                    <tr>
+                        <td>Test Design</td>
+                        <td>Elaborating test conditions into test cases and other testware</td>
+                    </tr>
+                    <tr>
+                        <td>Test Implementation</td>
+                        <td>Creating or acquiring testware necessary for test execution</td>
+                    </tr>
+                    <tr>
+                        <td>Test Execution</td>
+                        <td>Running tests and comparing actual results with expected results</td>
+                    </tr>
+                    <tr>
+                        <td>Test Completion</td>
+                        <td>Occurs at project milestones; includes archiving testware and identifying lessons learned</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.4.2 Test Process in Context</h3>
+            
+            <p>The way testing is carried out depends on various contextual factors:</p>
+            <ul>
+                <li>Stakeholders (needs, expectations, requirements, willingness to cooperate)</li>
+                <li>Team members (skills, knowledge, level of experience, availability)</li>
+                <li>Business domain (criticality, identified risks, market needs, legal regulations)</li>
+                <li>Technical factors (type of software, product architecture, technology used)</li>
+                <li>Project constraints (scope, time, budget, resources)</li>
+                <li>Organizational factors (structure, existing policies, practices)</li>
+                <li>Software development lifecycle (engineering practices, development methods)</li>
+                <li>Tools (availability, usability, compliance)</li>
+            </ul>
+            
+            <h3>1.4.3 Testware</h3>
+            
+            <p>Testware is created as output work products from test activities. Examples include:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Activity</th>
+                        <th>Testware Examples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Test Planning</td>
+                        <td>Test plan, test schedule, risk register, entry/exit criteria</td>
+                    </tr>
+                    <tr>
+                        <td>Test Monitoring and Control</td>
+                        <td>Test progress reports, control directives, risk information</td>
+                    </tr>
+                    <tr>
+                        <td>Test Analysis</td>
+                        <td>(Prioritized) test conditions, defect reports regarding test basis</td>
+                    </tr>
+                    <tr>
+                        <td>Test Design</td>
+                        <td>(Prioritized) test cases, test charters, test data requirements</td>
+                    </tr>
+                    <tr>
+                        <td>Test Implementation</td>
+                        <td>Test procedures, test scripts, test suites, test data</td>
+                    <tr>
+                        <td>Test Execution</td>
+                        <td>Test logs, defect reports</td>
+                    </tr>
+                    <tr>
+                        <td>Test Completion</td>
+                        <td>Test completion report, action items, lessons learned</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.4.4 Traceability between the Test Basis and Testware</h3>
+            
+            <p>Traceability supports effective test monitoring and control by establishing relationships between:</p>
+            <ul>
+                <li>Test basis elements</li>
+                <li>Testware associated with these elements (test conditions, risks, test cases)</li>
+                <li>Test results</li>
+                <li>Defects</li>
+            </ul>
+            
+            <p>Benefits of traceability include:</p>
+            <ul>
+                <li>Coverage evaluation</li>
+                <li>Impact analysis of changes</li>
+                <li>Facilitating audits</li>
+                <li>Meeting IT governance criteria</li>
+                <li>Making test reports more understandable</li>
+                <li>Providing information to assess product quality, process capability, and project progress</li>
+            </ul>
+            
+            <h3>1.4.5 Roles in Testing</h3>
+            
+            <p>The syllabus covers two principal roles in testing:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Focus</th>
+                        <th>Main Activities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Test Management Role</td>
+                        <td>Overall responsibility for test process, test team, and leadership of test activities</td>
+                        <td>Test planning, test monitoring, test control, test completion</td>
+                    </tr>
+                    <tr>
+                        <td>Testing Role</td>
+                        <td>Engineering (technical) aspect of testing</td>
+                        <td>Test analysis, test design, test implementation, test execution</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p>Different people may take on these roles at different times, and one person may take on both roles simultaneously.</p>
+        </div>
+
+        <div class="section">
+            <h2>1.5 Essential Skills and Good Practices in Testing</h2>
+            
+            <h3>1.5.1 Generic Skills Required for Testing</h3>
+            
+            <p>Essential skills for testers include:</p>
+            <ul>
+                <li><strong>Testing knowledge:</strong> To increase effectiveness of testing (e.g., by using test techniques)</li>
+                <li><strong>Thoroughness, carefulness, curiosity, attention to details, being methodical:</strong> To identify defects, especially difficult-to-find ones</li>
+                <li><strong>Good communication skills, active listening, being a team player:</strong> To interact effectively with stakeholders and report defects</li>
+                <li><strong>Analytical thinking, critical thinking, creativity:</strong> To increase effectiveness of testing</li>
+                <li><strong>Technical knowledge:</strong> To increase efficiency of testing (e.g., by using appropriate test tools)</li>
+                <li><strong>Domain knowledge:</strong> To understand and communicate with end users/business representatives</li>
+            </ul>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Testers are often the bearers of bad news, which makes communication skills crucial. Information about defects and failures should be communicated in a constructive way.</p>
+            </div>
+            
+            <h3>1.5.2 Whole Team Approach</h3>
+            
+            <div class="definition">
+                <h4>Whole Team Approach</h4>
+                <p>The whole team approach is a practice where any team member with the necessary knowledge and skills can perform any task, and everyone is responsible for quality.</p>
+            </div>
+            
+            <p>Benefits of the whole team approach include:</p>
+            <ul>
+                <li>Improved team dynamics</li>
+                <li>Enhanced communication and collaboration</li>
+                <li>Synergy by leveraging various skill sets</li>
+                <li>Transfer of testing knowledge to other team members</li>
+            </ul>
+            
+            <p>In the whole team approach, testers work closely with other team members to ensure quality levels are achieved, including collaborating with business representatives to create suitable acceptance tests and working with developers to agree on test strategy and automation approaches.</p>
+            
+            <h3>1.5.3 Independence of Testing</h3>
+            
+            <p>Independence in testing can vary from no independence to very high independence:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Level of Independence</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>No Independence</td>
+                        <td>Work products tested by their author</td>
+                    </tr>
+                    <tr>
+                        <td>Some Independence</td>
+                        <td>Work products tested by the author's peers from the same team</td>
+                    </tr>
+                    <tr>
+                        <td>High Independence</td>
+                        <td>Work products tested by testers from outside the author's team but within the organization</td>
+                    </tr>
+                    <tr>
+                        <td>Very High Independence</td>
+                        <td>Work products tested by testers from outside the organization</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p>Benefits of independence in testing:</p>
+            <ul>
+                <li>Independent testers are likely to recognize different kinds of failures and defects compared to developers</li>
+                <li>Independent testers can verify, challenge, or disprove assumptions made by stakeholders</li>
+            </ul>
+            
+            <p>Drawbacks of independence in testing:</p>
+            <ul>
+                <li>Independent testers may be isolated from the development team</li>
+                <li>Lack of collaboration, communication problems, or adversarial relationships</li>
+                <li>Developers may lose a sense of responsibility for quality</li>
+                <li>Independent testers may be seen as a bottleneck or blamed for delays</li>
+            </ul>
+            
+            <p>For most projects, it is usually best to carry out testing with multiple levels of independence.</p>
+        </div>
+
+        <div class="questions-section">
+            <h2>Chapter 1 Practice Questions</h2>
+            
+            <!-- 1 -->
+  <div class="question">
+    <div class="question-text">Question #1: Which of the following statements describe a valid test objective?</div>
+    <div class="options">
+      a) To prove that there are no unfixed defects in the system under test<br>
+      b) To prove that there will be no failures after the implementation of the system into production<br>
+      c) To reduce the risk level of the test object and to build confidence in the quality level<br>
+      d) To verify that there are no untested combinations of inputs
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong> To reduce the risk level of the test object and to build confidence in the quality level.<br>
+      <strong>Justification:</strong> Testing's goal is to reduce risk and build confidence; it cannot prove absence of defects or guarantee no failures.
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="question">
+    <div class="question-text">Question #2: Which of the following options shows an example of test activities that contribute to success?</div>
+    <div class="options">
+      a) Having testers involved during various software development lifecycle (SDLC) activities will help to detect defects in work products<br>
+      b) Testers try not to disturb the developers while coding, so that the developers write better code<br>
+      c) Testers collaborating with end users help to improve the quality of defect reports during component integration and system testing<br>
+      d) Certified testers will design much better test cases than non-certified testers
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Early involvement of testers across SDLC helps detect defects earlier and improves product quality (whole-team/early testing).
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="question">
+    <div class="question-text">Question #3: You have been assigned as a tester to a team producing a new system incrementally. No changes have been made to the existing regression test cases for several iterations and no new regression defects were identified. Which testing principle explains your skepticism?</div>
+    <div class="options">
+      a) Tests wear out<br>
+      b) Absence-of-defects fallacy<br>
+      c) Defects cluster together<br>
+      d) Exhaustive testing is impossible
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> "Tests wear out" (pesticide paradox) — repeated identical tests lose effectiveness at finding new defects.
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="question">
+    <div class="question-text">Question #4: You work in a team that develops a mobile application for food ordering. The team implements payment functionality. Which activity is part of test analysis?</div>
+    <div class="options">
+      a) Estimating that testing the integration with the payment service will take 8 person-days<br>
+      b) Deciding that the team should test if it is possible to properly share payment between many users<br>
+      c) Using boundary value analysis (BVA) to derive the test data for test cases checking minimum allowed payment<br>
+      d) Analyzing the discrepancy between actual and expected after executing a payment test and reporting a defect
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Test analysis identifies testable conditions — deciding what to test (e.g., shared payment scenarios) is analysis. Other options are estimation, design, or execution/defect reporting.
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="question">
+    <div class="question-text">Question #5: Which of the following factors have a SIGNIFICANT influence on the test approach? i. The SDLC ii. The number of defects detected in previous projects iii. The identified product risks iv. New regulatory requirements forcing formal white-box testing v. The test environment setup</div>
+    <div class="options">
+      a) i, ii have significant influence<br>
+      b) i, iii, iv have significant influence<br>
+      c) ii, iv, v have significant influence<br>
+      d) iii, v have significant influence
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> SDLC, product risks and regulatory requirements are primary drivers for shaping the test approach.
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="question">
+    <div class="question-text">Question #6: Which TWO of the following tasks belong MAINLY to a testing role?</div>
+    <div class="options">
+      a) Configure test environments<br>
+      b) Maintain the product backlog<br>
+      c) Design solutions to new requirements<br>
+      d) Create the test plan<br>
+      e) Analyze the test basis
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a), e)</strong><br>
+      <strong>Justification:</strong> Configuring test environments and analyzing the test basis are tasks typically performed by testers.
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="question">
+    <div class="question-text">Question #7: Which of the following skills (i-v) are the MOST important skills of a tester? i. Having domain knowledge ii. Creating a product vision iii. Being a good team player iv. Planning and organizing the work of the team v. Critical thinking</div>
+    <div class="options">
+      a) ii and iv are important<br>
+      b) i, iii and v are important<br>
+      c) i, ii and v are important<br>
+      d) iii and iv are important
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Domain knowledge, teamwork and critical thinking are highlighted as key tester skills.
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="question">
+    <div class="question-text">Question #8: How is the whole team approach present in the interactions between testers and business representatives?</div>
+    <div class="options">
+      a) Business representatives decide on test automation approaches<br>
+      b) Testers help business representatives to define a test strategy<br>
+      c) Business representatives are not part of the whole team approach<br>
+      d) Testers help business representatives to create suitable acceptance tests
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> The whole-team approach encourages collaboration — testers and business reps co-create acceptance tests.
+    </div>
+  </div>
+
+  <!-- 9 (A2) -->
+  <div class="question">
+    <div class="question-text">Question #9: In many software organizations the test department is called the Quality Assurance (QA) department. Is this sentence correct or not and why?</div>
+    <div class="options">
+      a) It is correct. Testing and QA mean exactly the same thing<br>
+      b) It is correct. These names can be used interchangeably because both testing and QA focus on the same quality issues<br>
+      c) It is not correct. Testing is something more; testing includes all activities with regard to quality. QA focuses on quality-related processes<br>
+      d) It is not correct. QA is focused on quality-related processes while testing concentrates on demonstrating that a component or system is fit for purpose and to detect defects
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> QA is process-oriented and preventive; testing is product-oriented and focuses on demonstrating fitness for purpose and detecting defects.
+    </div>
+  </div>
+
+  <!-- 10 (A3) -->
+  <div class="question">
+    <div class="question-text">Question #10: A phone ringing distracts a programmer who then improperly codes an upper boundary. During testing the input accepts invalid values. Which of the following correctly describes the incorrectly coded upper bound?</div>
+    <div class="options">
+      a) The root cause<br>
+      b) A failure<br>
+      c) An error<br>
+      d) A defect
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> The incorrectly coded upper bound is a defect (a flaw in the product). The phone ringing is the root cause; the programmer's mistake is an error; the observed incorrect behavior is a failure.
+    </div>
+  </div>
+
+  <!-- 11 (Additional: NOT a principle) -->
+  <div class="question">
+    <div class="question-text">Question #11: Which of the following is NOT a testing principle?</div>
+    <div class="options">
+      a) Early testing<br>
+      b) Exhaustive testing<br>
+      c) Defect clustering<br>
+      d) Pesticide paradox
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> The ISTQB principle is "Exhaustive testing is impossible" — therefore "exhaustive testing" itself is not a testing principle.
+    </div>
+  </div>
+
+  <!-- 12 (Additional: testing vs debugging) -->
+  <div class="question">
+    <div class="question-text">Question #12: Which of the following best describes the difference between testing and debugging?</div>
+    <div class="options">
+      a) Testing is done by developers, debugging by testers<br>
+      b) Testing finds failures, debugging finds and fixes the causes of failures<br>
+      c) Testing is preventive, debugging is corrective<br>
+      d) Testing is done after coding, debugging after testing
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Testing identifies failures/defects; debugging locates and fixes their root causes.
+    </div>
+  </div>
+
+  <!-- 13 (Additional: whole team benefit) -->
+  <div class="question">
+    <div class="question-text">Question #13: According to the ISTQB syllabus, which of the following is a benefit of the whole team approach?</div>
+    <div class="options">
+      a) It eliminates the need for specialized testers<br>
+      b) It improves communication and collaboration within the team<br>
+      c) It reduces the overall testing effort<br>
+      d) It ensures 100% test coverage
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Whole-team approach enhances communication, collaboration and shared responsibility for quality.
+    </div>
+  </div>
+
+  <!-- 14 (D1) -->
+  <div class="question">
+    <div class="question-text">Question #14: (Sample D) Which of the following is a typical test objective?</div>
+    <div class="options">
+      a) Finding and fixing defects in the test object<br>
+      b) Maintaining effective communications with developers<br>
+      c) Validating that legal requirements have been met<br>
+      d) Building confidence in the quality of the test object
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Building confidence in the quality of the test object is a general test objective; fixing defects is a developer/debugging outcome.
+    </div>
+  </div>
+
+  <!-- 15 (D2) -->
+  <div class="question">
+    <div class="question-text">Question #15: (Sample D) Designer omits accessibility; programmer omits exception handling; disabled users complain and company fined; bonus miscalculations unnoticed. Which statement is CORRECT?</div>
+    <div class="options">
+      a) The miscalculation of bonuses is a failure by the system, not a defect<br>
+      b) The fine received for failing to address some disabled users is a failure<br>
+      c) The programmer working under severe time pressure is a root cause<br>
+      d) The design of the user interface includes a designer error
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Severe time pressure on the programmer is a plausible root cause; the UI design issue is a defect and the fines are consequences (failures/impacts).
+    </div>
+  </div>
+
+  <!-- 16 (D3) -->
+  <div class="question">
+    <div class="question-text">Question #16: (Sample D) Test conditions remain same, test cases varied each time. Which principle is addressed?</div>
+    <div class="options">
+      a) Tests wear out<br>
+      b) Absence-of-defects fallacy<br>
+      c) Early testing saves time and money<br>
+      d) Defects cluster together
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Varying test cases mitigates the "tests wear out" (pesticide paradox) effect.
+    </div>
+  </div>
+
+  <!-- 17 (D4) -->
+  <div class="question">
+    <div class="question-text">Question #17: (Sample D) Match tasks to activities: Derive test cases; Identify reusable testware; Organize test cases into procedures; Evaluate test basis/object. Activities: A Test analysis B Test design C Test implementation D Test completion. Best match?</div>
+    <div class="options">
+      a) 1B, 2A, 3D, 4C<br>
+      b) 1B, 2D, 3C, 4A<br>
+      c) 1C, 2A, 3B, 4D<br>
+      d) 1C, 2D, 3A, 4B
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Deriving test cases = Design (B); identifying reusable testware = Completion (D); organizing into procedures = Implementation (C); evaluating basis/object = Analysis (A).
+    </div>
+  </div>
+
+  <!-- 18 (D5) -->
+  <div class="question">
+    <div class="question-text">Question #18: (Sample D) Which testware is produced by test implementation? i) Test completion report ii) Database data for inputs/expected iii) Elements list to build environment iv) Documented sequences of test cases v) Test cases</div>
+    <div class="options">
+      a) ii, iv<br>
+      b) iii, v<br>
+      c) i, ii, v<br>
+      d) i, iii, iv
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Test implementation produces concrete test data (ii) and documented sequences/procedures (iv).
+    </div>
+  </div>
+
+  <!-- 19 (D6) -->
+  <div class="question">
+    <div class="question-text">Question #19: (Sample D) Which is MOST likely a test management task?</div>
+    <div class="options">
+      a) Evaluate the test basis and the test object<br>
+      b) Define test environment requirements<br>
+      c) Assess testability of the test object<br>
+      d) Create the test completion report
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Creating the test completion report is typically a test-management responsibility.
+    </div>
+  </div>
+
+  <!-- 20 (D7) -->
+  <div class="question">
+    <div class="question-text">Question #20: (Sample D) Which of the following is an advantage of the whole team approach?</div>
+    <div class="options">
+      a) Improved communication between team members<br>
+      b) Decreased individual accountability for quality<br>
+      c) Faster deployment to end users<br>
+      d) Reduced collaboration with external users
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> The whole-team approach improves communication and collaboration, enhancing quality outcomes.
+    </div>
+  </div>
+
+  <!-- 21 (D8) -->
+  <div class="question">
+    <div class="question-text">Question #21: (Sample D) Which are MOST likely benefits of independence of testing? (i) testers in different location (ii) testers question assumptions (iii) confrontational dynamic (iv) developers blame testers (v) testers have different biases</div>
+    <div class="options">
+      a) i, iv<br>
+      b) ii, v<br>
+      c) i, iii, iv<br>
+      d) ii, iii, v
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Questioning assumptions (ii) and having different biases (v) provide independent perspectives—benefits of independence.
+    </div>
+  </div>
+
+  <!-- 22 (C1) -->
+  <div class="question">
+    <div class="question-text">Question #22: (Sample C) Which of the following is a typical test objective?</div>
+    <div class="options">
+      a) Validating that documented requirements are met<br>
+      b) Causing failures and identifying defects<br>
+      c) Initiating errors and identifying root causes<br>
+      d) Verifying the test object meets user expectations
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> A primary testing objective is to cause failures to reveal defects so they can be fixed.
+    </div>
+  </div>
+
+  <!-- 23 (C2) -->
+  <div class="question">
+    <div class="question-text">Question #23: (Sample C) Which statement BEST describes the difference between testing and debugging?</div>
+    <div class="options">
+      a) Testing causes failures while debugging fixes failures<br>
+      b) Testing is a negative activity while debugging is a positive activity<br>
+      c) Testing determines that defects exist while debugging removes defects<br>
+      d) Testing finds the cause of defects while debugging fixes the cause of defects
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Testing finds defects; debugging locates and removes their causes.
+    </div>
+  </div>
+
+  <!-- 24 (C3) -->
+  <div class="question">
+    <div class="question-text">Question #24: (Sample C) Which of the following addresses the 'absence-of-defects fallacy' in practice?</div>
+    <div class="options">
+      a) Explaining that testing cannot show absence of defects<br>
+      b) Supporting end users to perform acceptance testing<br>
+      c) Ensuring no implementation defects remain<br>
+      d) Modifying tests that cause no failures
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Involving end users in acceptance testing helps ensure the product meets users' needs—addressing the fallacy that absence of known defects equals correctness.
+    </div>
+  </div>
+
+  <!-- 25 (C4) -->
+  <div class="question">
+    <div class="question-text">Question #25: (Sample C) Which test activities are MOST likely to involve boundary value analysis and equivalence partitioning?</div>
+    <div class="options">
+      a) Test implementation<br>
+      b) Test design<br>
+      c) Test execution<br>
+      d) Test monitoring<br>
+      e) Test analysis
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b), e)</strong><br>
+      <strong>Justification:</strong> These techniques are used during test design and test analysis to derive test cases and conditions.
+    </div>
+  </div>
+
+  <!-- 26 (C5) -->
+  <div class="question">
+    <div class="question-text">Question #26: (Sample C) Given testware: Coverage items, Change requests, Test execution schedule, Prioritized test conditions — match activities A Test analysis B Test design C Test implementation D Test completion. Best mapping?</div>
+    <div class="options">
+      a) 1B, 2D, 3C, 4A<br>
+      b) 1B, 2D, 3A, 4C<br>
+      c) 1D, 2C, 3A, 4B<br>
+      d) 1D, 2C, 3B, 4A
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Coverage items from design (B), change requests at completion (D), execution schedule from implementation (C), prioritized conditions from analysis (A).
+    </div>
+  </div>
+
+  <!-- 27 (C6) -->
+  <div class="question">
+    <div class="question-text">Question #27: (Sample C) Which statement about testing roles is MOST likely CORRECT?</div>
+    <div class="options">
+      a) In Agile, test management is primary responsibility of team, testing by outsider<br>
+      b) Testing role is primarily responsible for test monitoring/control; test management for planning/completion<br>
+      c) In Agile, cross-team test management handled by external test manager while team handles some test management tasks<br>
+      d) Test management primarily responsible for analysis/design; testing role for implementation/execution
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> In Agile, some test management tasks are done by teams; cross-team coordination may be handled by an external test manager.
+    </div>
+  </div>
+
+  <!-- 28 (C7) -->
+  <div class="question">
+    <div class="question-text">Question #28: (Sample C) Which of the following is an advantage of the whole-team approach?</div>
+    <div class="options">
+      a) Teams with no testers<br>
+      b) Improved team dynamics<br>
+      c) Specialist team members<br>
+      d) Larger team sizes
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Whole-team approach improves team dynamics, communication and collaboration.
+    </div>
+  </div>
+
+  <!-- 29 (C8) -->
+  <div class="question">
+    <div class="question-text">Question #29: (Sample C) Which statement about independence of testing is CORRECT?</div>
+    <div class="options">
+      a) Independent testers find defects due to different perspective, but independence may lead to adversarial relationship<br>
+      b) Developers find few defects due to familiarity; shared background means testers would find same defects<br>
+      c) Independent testing requires testers outside team/org but they struggle with domain understanding<br>
+      d) Testers outside dev team are more independent but inside-team testers are blamed for delays
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Independent testers provide different perspectives and may find defects missed by developers, though it can cause tension if not managed.
+    </div>
+  </div>
+
+  <!-- 30 (B1) -->
+  <div class="question">
+    <div class="question-text">Question #30: (Sample B) Which of the following is an example of why testing is necessary?</div>
+    <div class="options">
+      a) Dynamic testing increases quality by causing test objects to fail in ways users never would<br>
+      b) Static testing is used by developers to identify failures earlier than dynamic testing<br>
+      c) Static analysis proves elements with no outputs are fit for release<br>
+      d) Reviews increase the quality of requirements and lead to fewer changes needed in derived work products
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Reviews (a static technique) improve requirements quality, reducing rework and showing why testing (including reviews) is necessary.
+    </div>
+  </div>
+
+  <!-- 31 (B2) -->
+  <div class="question">
+    <div class="question-text">Question #31: (Sample B) Which of the following statements about QA/QC is correct?</div>
+    <div class="options">
+      a) QA is performed as part of testing<br>
+      b) Testing is performed as part of QC<br>
+      c) Testing is another term for QC<br>
+      d) Testing is performed as part of QA
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Testing is typically part of Quality Control (QC), which verifies the product; QA focuses on processes to prevent defects.
+    </div>
+  </div>
+
+  <!-- 32 (B3) -->
+  <div class="question">
+    <div class="question-text">Question #32: (Sample B) One principle states exhaustive testing is impossible. Which is an example of addressing this principle?</div>
+    <div class="options">
+      a) Creating test cases covering every possible output<br>
+      b) Documenting all possible input variations and prioritizing them<br>
+      c) Starting testing early with reviews/static approaches<br>
+      d) Using equivalence partitioning and boundary value analysis to generate test cases
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Test design techniques like equivalence partitioning and BVA reduce test sets while covering key scenarios.
+    </div>
+  </div>
+
+  <!-- 33 (B4) -->
+  <div class="question">
+    <div class="question-text">Question #33: (Sample B) Which test activity involves working with test data requirements, test conditions, test environment requirements and test cases?</div>
+    <div class="options">
+      a) Test design<br>
+      b) Test execution<br>
+      c) Test analysis<br>
+      d) Test implementation
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Test design turns requirements and conditions into concrete test cases and defines data/environment requirements.
+    </div>
+  </div>
+
+  <!-- 34 (B5) -->
+  <div class="question">
+    <div class="question-text">Question #34: (Sample B) Which is MOST likely to impact how testing is performed for a given test object?</div>
+    <div class="options">
+      a) The marketing team's experience level<br>
+      b) Knowledge that users know a new system is being developed for them<br>
+      c) The number of years' experience of the test team members<br>
+      d) The end user's organizational structure for a music streaming app
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> The experience of the test team influences techniques, estimates and effectiveness of testing.
+    </div>
+  </div>
+
+  <!-- 35 (B6) -->
+  <div class="question">
+    <div class="question-text">Question #35: (Sample B) Which statement is a CORRECT example of the value of traceability?</div>
+    <div class="options">
+      a) Traceability between mitigated risks and passed tests determines residual risk<br>
+      b) Traceability between user requirements and test results measures progress against business goals<br>
+      c) Traceability between testers and failed tests determines tester skill level<br>
+      d) Traceability between identified risks and test conditions determines which risks to test
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Mapping requirements to test results helps measure progress and alignment with business goals.
+    </div>
+  </div>
+
+  <!-- 36 (B7) -->
+  <div class="question">
+    <div class="question-text">Question #36: (Sample B) Which is MOST likely an example of a tester using a generic skill?</div>
+    <div class="options">
+      a) Deep knowledge of games helps rapport with developer<br>
+      b) Former pilot better understands acceptance criteria for helicopter system<br>
+      c) Former programmer communicates better with business analysts<br>
+      d) Methodical carefulness during exploratory testing
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Generic (transferable) skills like domain experience (pilot) help understand domain-specific acceptance criteria.
+    </div>
+  </div>
+
+  <!-- 37 (B8) -->
+  <div class="question">
+    <div class="question-text">Question #37: (Sample B) How is the whole team approach present in interactions between testers and business representatives?</div>
+    <div class="options">
+      a) Business reps decide test automation approaches<br>
+      b) Testers help business reps define test strategy<br>
+      c) Business reps are not part of whole-team approach<br>
+      d) Testers help business reps create suitable acceptance tests
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Testers collaborate with business reps to create acceptance tests reflecting business needs.
+    </div>
+  </div>
+
+  <!-- 38: extra (kept from earlier additional set) -->
+  <div class="question">
+    <div class="question-text">Question #38: (Additional) Which of the following best describes the difference between testing and debugging?</div>
+    <div class="options">
+      a) Testing causes failures while debugging fixes failures<br>
+      b) Testing is negative while debugging is positive<br>
+      c) Testing identifies defects while debugging removes defects<br>
+      d) Testing finds causes while debugging fixes causes
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Testing identifies defects; debugging locates and removes the causes.
+    </div>
+  </div>
+
+  <!-- 39: extra (kept from earlier additional set) -->
+  <div class="question">
+    <div class="question-text">Question #39: (Additional) Which of the following is NOT a testing principle?</div>
+    <div class="options">
+      a) Early testing<br>
+      b) Exhaustive testing<br>
+      c) Defect clustering<br>
+      d) Pesticide paradox
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> The principle is "Exhaustive testing is impossible" — therefore "exhaustive testing" itself is not a principle.
+    </div>
+  </div>
+
+  <!-- 40: extra (kept from earlier additional set) -->
+  <div class="question">
+    <div class="question-text">Question #40: (Additional) According to the ISTQB syllabus, which of the following is a benefit of the whole team approach?</div>
+    <div class="options">
+      a) Eliminates the need for specialized testers<br>
+      b) Improves communication and collaboration within the team<br>
+      c) Reduces the overall testing effort<br>
+      d) Ensures 100% test coverage
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> The whole team approach enhances communication, collaboration and shared ownership of quality.
+    </div>
+  </div>
+			
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="references">
+                <h3>References and Trusted Sources</h3>
+                <ul>
+                    <li><a href="https://www.istqb.org" target="_blank">ISTQB Official Website</a></li>
+                    <li><a href="https://www.istqb.org/certifications/certified-tester-foundation-level" target="_blank">ISTQB Foundation Level Certification</a></li>
+                    <li><a href="https://www.softwaretestinghelp.com" target="_blank">Software Testing Help</a></li>
+                    <li><a href="https://www.guru99.com/software-testing.html" target="_blank">Guru99 Software Testing</a></li>
+                    <li><a href="https://www.tutorialspoint.com/software_testing" target="_blank">Tutorials Point Software Testing</a></li>
+                    <li><a href="https://www.iso.org/standard/45142.html" target="_blank">ISO/IEC/IEEE 29119 Software Testing Standards</a></li>
+                    <li><a href="https://www.iso.org/standard/65694.html" target="_blank">ISO/IEC 25010 Systems and software Quality Requirements and Evaluation</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
